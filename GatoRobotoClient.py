@@ -7,6 +7,8 @@ import bsdiff4
 import shutil
 import json
 
+#import subprocess
+
 import Utils
 
 from NetUtils import NetworkItem, ClientStatus

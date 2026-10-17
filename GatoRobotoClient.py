@@ -7,7 +7,7 @@ import bsdiff4
 import shutil
 import json
 
-#import subprocess
+from packaging import tags
 
 import Utils
 

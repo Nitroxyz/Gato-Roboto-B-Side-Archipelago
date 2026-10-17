@@ -129,6 +129,27 @@ class HealthFiller(Toggle):
     """
     display_name = "Health Filler"
 
+class DeathLinkAmnesty(Range):
+    """Amount of deaths before a deathlink is sent."""
+    display_name = "DeathLink Amnesty"
+    range_start = 0
+    range_end = 20
+    default = 1
+
+class DeathLinkAmnestyCat(Range):
+    """Amount of deaths before a deathlink is sent while being a cat."""
+    display_name = "DeathLink Amnesty Cat"
+    range_start = 0
+    range_end = 60
+    default = 3
+
+class DeathLinkGrace(Range):
+    """Amount of deathslinks you need to receive before dying."""
+    display_name = "DeathLink Grace"
+    range_start = 0
+    range_end = 60
+    default = 1
+
 @dataclass
 class GatoRobotoOptions(PerGameCommonOptions):
     use_smallmech: GlitchSmallmech
@@ -146,6 +167,9 @@ class GatoRobotoOptions(PerGameCommonOptions):
     glitched_logic_display: OutOfLogicDisplay
     bosssanity: Bosssanity
     deathlink: DeathLink
+    amnesty: DeathLinkAmnesty
+    amnesty_cat: DeathLinkAmnestyCat
+    grace: DeathLinkGrace
 
 option_groups = [
     OptionGroup(
@@ -154,7 +178,7 @@ option_groups = [
     ),
     OptionGroup(
         "Gameplay Options",
-        [NexusStart, AqueductGoal, HeaterCoreGoal, VentilationGoal, DeathLink],
+        [NexusStart, AqueductGoal, HeaterCoreGoal, VentilationGoal, DeathLink, DeathLinkAmnesty, DeathLinkAmnestyCat, DeathLinkGrace],
     ),
     OptionGroup(
         "Checksanity",

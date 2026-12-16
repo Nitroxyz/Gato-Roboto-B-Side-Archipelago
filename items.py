@@ -127,10 +127,10 @@ def create_all_items(world: GatoRobotoWorld) -> None:
         itempool.append(world.create_item("Lava Cooled"))
 
     # Lock the hot boys
-    lava_cooled = world.get_location("Hotboy 1 (Heater Core-0019)")
+    '''lava_cooled = world.get_location("Hotboy 1 (Heater Core-0019)")
     lava_cooled.place_locked_item(world.create_item("Progressive Heater Vent"))
     lava_cooled = world.get_location("Hotboy 2 (Heater Core-0313)")
-    lava_cooled.place_locked_item(world.create_item("Progressive Heater Vent"))
+    lava_cooled.place_locked_item(world.create_item("Progressive Heater Vent"))'''
 
     def filler_check():
         number_of_items = len(itempool)

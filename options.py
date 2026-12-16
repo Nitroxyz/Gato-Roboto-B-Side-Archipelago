@@ -160,6 +160,14 @@ class AdditionalCoolers(Range):
     range_end = 3
     default = 0
 
+class KeepPalette(DefaultOnToggle):
+    """
+    Whenever you get a new VHS, you keep the palette.
+    """
+    display_name = "Keep Palette"
+    visibility = Visibility.none
+
+
 @dataclass
 class GatoRobotoOptions(PerGameCommonOptions):
     use_smallmech: GlitchSmallmech
@@ -181,6 +189,7 @@ class GatoRobotoOptions(PerGameCommonOptions):
     amnesty_cat: DeathLinkAmnestyCat
     grace: DeathLinkGrace
     additional_coolers: AdditionalCoolers
+    keep_palette: KeepPalette
 
 option_groups = [
     OptionGroup(
@@ -189,7 +198,7 @@ option_groups = [
     ),
     OptionGroup(
         "Gameplay Options",
-        [NexusStart, AqueductGoal, HeaterCoreGoal, VentilationGoal, DeathLink, DeathLinkAmnesty, DeathLinkAmnestyCat, DeathLinkGrace],
+        [NexusStart, AqueductGoal, HeaterCoreGoal, VentilationGoal, DeathLink, DeathLinkAmnesty, DeathLinkAmnestyCat, DeathLinkGrace, KeepPalette],
     ),
     OptionGroup(
         "Checksanity",

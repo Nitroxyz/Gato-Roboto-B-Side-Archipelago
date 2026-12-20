@@ -111,7 +111,7 @@ def set_all_location_rules(world: GatoRobotoWorld) -> None:
     current_location = world.get_location("Health Upgrade (Heater Core-0417)")
     set_rule(current_location, lambda state: (state.has("Lava Cooled", world.player) and state.has("Rocket", world.player)))
     current_location = world.get_location("Dash (Heater Core-1114)")
-    set_rule(current_location, lambda state: (state.has("Progressive Heater Vent", world.player, 2)) or (state.has("Lava Cooled", world.player) and state.has("Rocket", world.player)))
+    set_rule(current_location, lambda state: (state.has("Progressive Heater Vent", world.player, 2)) or (state.has("Lava Cooled", world.player) and state.has("Rocket", world.player)) or (state.has("Dash", world.player)))
     current_location = world.get_location("VHS (Heater Core-0414)")
     set_rule(current_location, lambda state: (state.has("Lava Cooled", world.player) and state.has("Rocket", world.player)))
     # TODO: Add some more difficult boss solutions for non-smallmech and check cooler for "Medium"
@@ -124,7 +124,7 @@ def set_all_location_rules(world: GatoRobotoWorld) -> None:
     # # You might be able to do it with just FlowLevel x1
     current_location = world.get_location("Hotboy 2 (Heater Core-0313)")
     set_rule(current_location, lambda state: (state.has("Dash", world.player) and state.has("Rocket", world.player)) and (state.has("Progressive Heater Vent", world.player, 1) and state.has("Rocket", world.player)) or (state.has("Lava Cooled", world.player) and state.has("Rocket", world.player)) or ((world.options.use_smallmech or (world.options.glitched_logic_display == 1 and state.has("UT Out of Logic", world.player))) and state.has("Rocket", world.player)) or ((world.options.gato_tech + (world.options.glitched_logic_display == 2 and state.has("UT Out of Logic", world.player)) >= 3) and (world.options.use_smallmech or (world.options.glitched_logic_display == 1 and state.has("UT Out of Logic", world.player)))) or ((world.options.gato_tech + (world.options.glitched_logic_display == 2 and state.has("UT Out of Logic", world.player)) >= 3) and state.has("Progressive Heater Vent", world.player, 1) and state.has("Dash", world.player)) )
- 
+
 
     current_location = world.get_location("Vent Level (Ventilation-1113)")
     set_rule(current_location, lambda state: True)
